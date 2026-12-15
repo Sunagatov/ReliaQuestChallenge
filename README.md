@@ -1,14 +1,30 @@
-# ReliaQuest Coding Challenge
+<div align="center">
+  <h1>ReliaQuest Coding Challenge</h1>
+  <p><strong>👥 Search employee records and calculate salary rankings with Spring Boot.</strong></p>
+  <p>
+    <a href="#run-locally">🚀 Run locally</a> ·
+    <a href="#employee-endpoints">📖 Endpoints</a> ·
+    <a href="#tests-and-formatting">🧪 Tests</a> ·
+    <a href="https://github.com/Sunagatov/ReliaQuestChallenge/issues">🐛 Issues</a>
+  </p>
+  <p>
+    <a href="build.gradle"><img alt="Java 17" src="https://img.shields.io/badge/Java_17-B45309?style=flat-square"></a>
+    <a href="build.gradle"><img alt="Gradle" src="https://img.shields.io/badge/Gradle-245CA6?style=flat-square"></a>
+  </p>
+  <p>
+    <a href="https://buymeacoffee.com/lucky_1uck">
+      <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
+    </a>
+  </p>
+</div>
 
-<p>
-  <a href="https://buymeacoffee.com/lucky_1uck">
-    <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
-  </a>
-</p>
+The API listens on port `8111` and queries a separate employee service for search and salary data.
 
-This Spring Boot application exposes an employee API on port 8111. It calls a
-separate employee service for data and computes search results, the highest
-salary and the ten highest earners.
+## 🔎 Check the ranking endpoints
+
+Use a test service with three fictional employees and distinct salaries of 40,000, 60,000 and 50,000. Under `/api/v1/employee`, the `/highestSalary` route should report **60,000**. Compare the names from `/topTenHighestEarningEmployeeNames` with the same fixture.
+
+Follow [the upstream client](src/main/java/com/reliaquest/api/client/EmployeeApiClient.java) into [the ranking logic](src/main/java/com/reliaquest/api/service/EmployeeService.java). The [service tests](src/test/java/com/reliaquest/api/service/EmployeeServiceTest.java) cover this layer independently of the HTTP routes.
 
 ## Run locally
 
